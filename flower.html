@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>For You 💐</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f754ae, #f1d181);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+}
+
+/* จัดเลย์เอาต์รวม */
+.center {
+    text-align: center;
+    max-width: 420px;
+    padding: 20px;
+    z-index: 2;
+}
+
+/* รูปดอกไม้ */
+.flower-img {
+    width: min(75vw, 300px);
+    border-radius: 18px;
+    margin-bottom: 22px;
+    animation: pop 1s ease;
+    transform: rotate(-4deg);
+    transition: transform 0.4s ease;
+}
+
+.flower-img:hover {
+    transform: rotate(0deg) scale(1.03);
+}
+
+/* animation ตอนรูปขึ้น */
+@keyframes pop {
+    from {
+        transform: scale(0.9) translateY(20px) rotate(-4deg);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) translateY(0) rotate(-4deg);
+        opacity: 1;
+    }
+}
+
+/* ข้อความ */
+p {
+    font-size: 1em;
+    line-height: 1.7;
+    margin: 0 0 26px;
+    opacity: 0.95;
+}
+
+/* ปุ่ม */
+button {
+    padding: 14px 34px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ff4e7a, #ff7a9c);
+    color: #fff;
+    font-size: 0.95em;
+    cursor: pointer;
+    box-shadow: 0 12px 24px rgba(255,78,122,0.45);
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-4px);
+}
+
+/* 🌸 ดอกไม้พลุร่วง */
+.flower-fall {
+    position: absolute;
+    top: -40px;
+    font-size: 22px;
+    animation: fall linear;
+    pointer-events: none;
+    opacity: 0.9;
+    z-index: 1;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg) scale(1.1);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="center">
+    <img src="flower.png" class="flower-img" alt="ดอกไม้">
+
+    <p>
+        เธอคือความน่ารักที่ทำให้โลกของฉันสดใสขึ้นทุกวัน<br>
+        ขอบคุณที่เป็นคนพิเศษของฉัน 🤍
+    </p>
+
+    <button onclick="goChoice()">รับดอกไม้วันวาเลนไทน์สิ 💝</button>
+</div>
+
+<script>
+function goChoice() {
+    window.location.href = "choice.html";
+}
+
+/* 🌸 เอฟเฟกต์ดอกไม้พลุร่วง */
+const flowers = ["🌸","🌼","🌺","🌷","💐","🌹"];
+
+setInterval(() => {
+    for (let i = 0; i < 6; i++) { // จำนวนดอกไม้ต่อรอบ
+        const flower = document.createElement("div");
+        flower.className = "flower-fall";
+        flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+
+        flower.style.left = Math.random() * 100 + "vw";
+        flower.style.fontSize = Math.random() * 14 + 16 + "px";
+        flower.style.animationDuration = Math.random() * 3 + 4 + "s";
+
+        document.body.appendChild(flower);
+
+        setTimeout(() => flower.remove(), 8000);
+    }
+}, 600);
+</script>
+
+</body>
+</html>

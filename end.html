@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>จบแล้วจริง ๆ ✨</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Prompt', sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* ===== พื้นหลังเหมือน choice.html ===== */
+    background: linear-gradient(
+        135deg,
+        #f754ae,
+        #f1d181,
+        #f754ae
+    );
+    background-size: 300% 300%;
+    animation: bgMove 8s ease-in-out infinite;
+}
+
+@keyframes bgMove {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* พื้นที่วางข้อความ */
+.stage {
+    width: 100%;
+    max-width: 900px;
+    height: 100%;
+    padding: 80px 20px 120px;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* กองข้อความ */
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* ตัวหนังสือตก */
+.line {
+    font-size: 44px;
+    font-weight: 700;
+    text-align: center;
+    color: #ffffff;
+    letter-spacing: .5px;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    animation: fall 0.75s cubic-bezier(.22,1.1,.36,1);
+}
+
+@keyframes fall {
+    from {
+        transform: translateY(-120vh) scale(0.95);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+/* ลูกศรโมเดิร์น */
+.arrow {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(135deg, #ffffff, #f1f5f9);
+    color: #ec4899;
+    font-size: 26px;
+    font-weight: bold;
+
+    box-shadow: 0 14px 30px rgba(0,0,0,0.25);
+    cursor: pointer;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: .4s ease;
+}
+
+.arrow.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.arrow:hover {
+    transform: translateY(-6px) scale(1.08);
+}
+
+/* อีโมจิลอย */
+.emoji {
+    position: fixed;
+    font-size: 22px;
+    animation: floatUp linear;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stage">
+    <div class="stack" id="stack"></div>
+</div>
+
+<div class="arrow" id="arrow" onclick="goBack()">➜</div>
+
+<script>
+const lines = [
+    "ฮ่าๆๆๆๆ 🤣",
+    "ฉันขี้เกียจแล้วอ่ะดิ่",
+    "ช่วยไม่ได้มันเยอะแล้วอ่ะ 😵‍💫",
+    "ส่วนหล่อนอ่ะ…",
+    "หาทางออกให้ได้นะยะ 💅"
+];
+
+const stack = document.getElementById("stack");
+const arrow = document.getElementById("arrow");
+let i = 0;
+
+/* ปล่อยข้อความตก */
+const drop = setInterval(() => {
+    if (i >= lines.length) {
+        clearInterval(drop);
+        arrow.classList.add("show");
+        return;
+    }
+
+    const div = document.createElement("div");
+    div.className = "line";
+    div.textContent = lines[i];
+    stack.appendChild(div);
+    i++;
+}, 1000);
+
+/* กลับหน้า choice */
+function goBack() {
+    document.body.style.opacity = "0";
+    setTimeout(() => {
+        location.href = "choice.html";
+    }, 400);
+}
+
+/* อีโมจิลอย */
+const emojis = ["💖","✨","😂","🌸","💫"];
+setInterval(() => {
+    const e = document.createElement("div");
+    e.className = "emoji";
+    e.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    e.style.left = Math.random() * 100 + "vw";
+    e.style.top = "100vh";
+    e.style.animationDuration = Math.random() * 4 + 4 + "s";
+    document.body.appendChild(e);
+    setTimeout(() => e.remove(), 8000);
+}, 900);
+</script>
+
+</body>
+</html>

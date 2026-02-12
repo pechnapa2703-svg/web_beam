@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>เลือกเส้นทาง 💕</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Anuphan', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(135deg, #f754ae, #f1d181, #f754ae);
+    background-size: 300% 300%;
+    animation: bgMove 8s ease-in-out infinite;
+
+    color: #ffffff;
+    text-align: center;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+    animation: floatText 3s ease-in-out infinite;
+}
+
+@keyframes floatText {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* ===== ปุ่ม 6 ปุ่ม 2 แถว ===== */
+.buttons {
+    width: 90%;
+    max-width: 420px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+button {
+    padding: 22px 0;
+    border: none;
+    border-radius: 28px;
+    font-size: 26px;
+    color: #fff;
+    cursor: pointer;
+    transition: transform .25s ease;
+    box-shadow: 0 10px 22px rgba(0,0,0,0.15);
+}
+
+button:hover {
+    transform: translateY(-6px) scale(1.06);
+}
+
+/* สีปุ่ม */
+.btn-game     { background: linear-gradient(135deg, #c7eaff, #9ad8ff); }
+.btn-surprise { background: linear-gradient(135deg, #ffd6e8, #ff9acb); }
+.btn-flower   { background: linear-gradient(135deg, #d1fae5, #86efac); }
+.btn-extra1   { background: linear-gradient(135deg, #fde68a, #fbbf24); }
+.btn-extra2   { background: linear-gradient(135deg, #fbcfe8, #f472b6); }
+.btn-home     { background: linear-gradient(135deg, #ede9fe, #c4b5fd); }
+
+/* หัวใจลอย */
+.heart {
+    position: fixed;
+    font-size: 18px;
+    animation: floatUp linear;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-900px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h2>เลือกเส้นทางเลยคนเก่ง 💖</h2>
+
+<div class="buttons">
+    <button class="btn-game" onclick="location.href='rps-game.html'">🎮</button>
+    <button class="btn-surprise" onclick="location.href='surprise/photosurprise/surprise.html'">🎁</button>
+    <button class="btn-flower" onclick="location.href='flower.html'">💐</button>
+
+    <button class="btn-extra1" onclick="location.href='surprise/photosurprise/surprise.html'">✨</button>
+    <button class="btn-extra2" onclick="location.href='end.html'">📮</button>
+    <button class="btn-home" id="homeBtn">🏠</button>
+</div>
+
+<script>
+const homeBtn = document.getElementById("homeBtn");
+let escapeCount = 0;
+const MAX_ESCAPE = 20;
+
+// ระยะเด้ง (ไกลกว่าเดิม แต่ยังไม่ทับใคร)
+const MOVE_DISTANCE = 120;
+
+homeBtn.addEventListener("mouseenter", escape);
+homeBtn.addEventListener("touchstart", escape);
+
+function escape() {
+    if (escapeCount < MAX_ESCAPE) {
+        escapeCount++;
+
+        // สุ่มทิศทาง 8 ทิศ
+        const directions = [
+            { x:  MOVE_DISTANCE, y:  0 },
+            { x: -MOVE_DISTANCE, y:  0 },
+            { x:  0, y:  MOVE_DISTANCE },
+            { x:  0, y: -MOVE_DISTANCE },
+            { x:  MOVE_DISTANCE, y:  MOVE_DISTANCE },
+            { x: -MOVE_DISTANCE, y: -MOVE_DISTANCE },
+            { x:  MOVE_DISTANCE, y: -MOVE_DISTANCE },
+            { x: -MOVE_DISTANCE, y:  MOVE_DISTANCE }
+        ];
+
+        const d = directions[Math.floor(Math.random() * directions.length)];
+
+        homeBtn.style.transform = `translate(${d.x}px, ${d.y}px)`;
+
+        if (escapeCount === 10) homeBtn.textContent = "😝";
+        if (escapeCount === 15) homeBtn.textContent = "😂";
+
+    } else {
+        // ยอมให้กดแล้ว
+        homeBtn.textContent = "🏠";
+        homeBtn.style.transform = "translate(0,0)";
+
+        homeBtn.removeEventListener("mouseenter", escape);
+        homeBtn.removeEventListener("touchstart", escape);
+
+        homeBtn.onclick = () => {
+            document.body.style.opacity = "0";
+            setTimeout(() => {
+                location.href = "index.html";
+            }, 500);
+        };
+    }
+}
+
+/* หัวใจลอย */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = "100vh";
+    heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+}, 900);
+</script>
+
+
+</body>
+</html>
